@@ -8,11 +8,11 @@ import type { WalnutContext } from './walnut';
  * needsLocator: false
  * category: Navigation
  */
-export async function listBrowserWindows(ctx: WalnutContext) {
+export async function listBrowserWindows(ctx: any) {
   // ctx.args[0] = "windowsInfo" (from $[windowsInfo]) — the variable name to store the summary
   const outputVar = ctx.args[0];
 
-  const totalCount = await ctx.getTabCount();
+  const totalCount = ctx.getTabCount();
   ctx.log(`Total open browser windows: ${totalCount}`);
 
   const windows: { index: number; title: string; url: string }[] = [];
@@ -20,7 +20,7 @@ export async function listBrowserWindows(ctx: WalnutContext) {
   for (let i = 0; i < totalCount; i++) {
     await ctx.switchToTab(i);
     const title = await ctx.getTitle();
-    const url = await ctx.getUrl();
+    const url = ctx.getUrl();
     windows.push({ index: i, title, url });
     ctx.log(`[${i}] Title: "${title}" | URL: ${url}`);
   }
